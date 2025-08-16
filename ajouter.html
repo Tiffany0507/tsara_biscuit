@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Ajouter un produit</title>
+  <link rel="stylesheet" href="/assets/ajouter.css">
+</head>
+<body>
+  <!-- Logo -->
+  <div class="logo-container">
+    <img src="/assets/logo.jpg" alt="Logo Tsara Biscuit" class="logo">
+  </div>
+
+  <!-- Bouton retour -->
+  <button type="button" onclick="window.location.href='/'" class="btn-retour">Retour</button>
+
+  <!-- Bouton pour descendre directement à la liste -->
+  <button type="button" id="btnVoirListe" class="btn-descendre">Voir la liste</button>
+
+  <div class="container">
+    <h2>Ajouter un produit</h2>
+    <div id="message"></div>
+
+    <form id="addForm">
+      <label>Parfums :</label>
+      <input type="text" name="nom" required>
+
+      <label>Prix du kilo :</label>
+      <input type="number" name="prix" required>
+
+      <label>Catégorie :</label>
+      <select name="categorie" required>
+        <option value="">--Choisir--</option>
+        <option value="Sucré">Sucré</option>
+        <option value="Salé">Salé</option>
+      </select>
+      
+      <div class="button-group">
+        <button type="submit">Ajouter</button>
+      </div>
+    </form>
+
+    <h2 id="listeProduits">Liste des produits</h2>
+    <table id="produitTable" border="1" cellpadding="5">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nom</th>
+          <th>Prix</th>
+          <th>Catégorie</th>
+          <th>Stock</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td colspan="6">Chargement en cours...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    // Bouton pour descendre vers la liste
+    document.getElementById("btnVoirListe").addEventListener("click", () => {
+      document.getElementById("listeProduits").scrollIntoView({ behavior: "smooth" });
+    });
+
+    // Fonction pour afficher les messages
+    function showMessage(text, type) {
+      const msgDiv = document.getElementById('message');
+      msgDiv.innerHTML = `<p class="${type}">${text}</p>`;
+      setTimeout(() => msgDiv.innerHTML = '', 5000);
+    }
+
+    // Charger les produits et mettre à jour le tableau
+    async function loadProducts() {
+      try {
+        const response = await fetch('/produits');
+        if (!response.ok) throw new Error('Erreur réseau');
+        const products = await response.json();
+
+        const tbody = document.querySelector('#produitTable tbody');
+        tbody.innerHTML = products.length
+          ? products.map(p => `<tr>
+                                <td>${p.id}</td>
+                                <td>${p.nom}</td>
+                                <td>${p.prix}</td>
+                                <td>${p.categorie}</td>
+                                <td>${p.stock}</td>
+                                <td><button class="delete-btn" data-id="${p.id}">Supprimer</button></td>
+                              </tr>`).join('')
+          : `<tr><td colspan="6">Aucun produit disponible</td></tr>`;
+      } catch (err) {
+        showMessage(`Erreur: ${err.message}`, 'error');
+      }
+    }
+
+    // Initial load
+    document.addEventListener('DOMContentLoaded', () => {
+      loadProducts();
+      // Écouteur pour les boutons de suppression
+      document.querySelector('#produitTable tbody').addEventListener('click', async (e) => {
+        if (e.target.classList.contains('delete-btn')) {
+          const productId = e.target.getAttribute('data-id');
+          if (confirm('Voulez-vous vraiment supprimer ce produit ?')) {
+            try {
+              const response = await fetch(`/supprimer/${productId}`, {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json' }
+              });
+              const result = await response.text();
+              showMessage(result, response.ok ? 'success' : 'error');
+              if (response.ok) loadProducts();
+            } catch (err) {
+              showMessage(`Erreur: ${err.message}`, 'error');
+            }
+          }
+        }
+      });
+    });
+
+    // Soumission du formulaire
+    document.getElementById("addForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const data = Object.fromEntries(formData.entries());
+
+      try {
+        const response = await fetch("/ajouter", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+
+        const result = await response.text();
+        showMessage(result, response.ok ? 'success' : 'error');
+
+        if (response.ok) {
+          e.target.reset();
+          loadProducts();
+        }
+      } catch (err) {
+        showMessage(`Erreur réseau : ${err.message}`, 'error');
+      }
+    });
+  </script>
+</body>
+</html>

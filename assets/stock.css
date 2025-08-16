@@ -1,0 +1,245 @@
+/* stock.css */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #566aeb, #8934dd);
+
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  color: #333;
+  line-height: 1.6;
+  padding: 40px 20px;
+}
+
+.btn-retour {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  align-self: flex-start;
+}
+
+.btn-retour:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  opacity: 0.9;
+}
+
+.container {
+  background-color: rgb(39, 83, 204);
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 800px;
+}
+
+h2 {
+  color: #2c3e50;
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 28px;
+  position: relative;
+}
+
+h2::after {
+  content: "";
+  display: block;
+  width: 100px;
+  height: 4px;
+  background: linear-gradient(90deg, #3498db, #9b59b6);
+  margin: 15px auto;
+  border-radius: 2px;
+}
+
+form#stockForm {
+  display: grid;
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 16px;
+}
+
+select#produitSelect,
+input[type="number"]#quantite {
+  width: 100%;
+  padding: 14px;
+  border: 2px solid #1759d4;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: all 0.3s;
+  background-color: #f9f9f9;
+}
+
+select#produitSelect:focus,
+input[type="number"]#quantite:focus {
+  border-color: #42eefa;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+  background-color: rgb(255, 255, 255);
+}
+
+button[type="submit"] {
+  background: linear-gradient(135deg, #3498db, #9b59b6);
+  color: white;
+  border: none;
+  padding: 16px;
+  font-size: 17px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+  width: 100%;
+  margin-top: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  opacity: 0.9;
+}
+
+#message {
+  margin: 25px 0;
+  padding: 15px 20px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 500;
+  width: 100%;
+}
+
+#message.success {
+  background-color: rgba(46, 204, 113, 0.2);
+  color: #27ae60;
+  border: 1px solid #2ecc71;
+}
+
+#message.error {
+  background-color: rgba(231, 76, 60, 0.2);
+  color: #c0392b;
+  border: 1px solid #e74c3c;
+}
+
+table#produitTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background-color: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+table#produitTable th,
+table#produitTable td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid #000000;
+}
+
+table#produitTable th {
+  background-color: #8e44ad; 
+  font-weight: 600;
+  color: #ffffff;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+
+table#produitTable td {
+  color: #2c3e50;
+}
+
+table#produitTable tbody tr:hover {
+  background-color: #0b63e6;
+  transition: background-color 0.2s;
+}
+
+table#produitTable tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Style pour les options du select */
+option {
+  padding: 10px;
+  background: rgb(39, 173, 27);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  body {
+    padding: 20px;
+  }
+
+  .container {
+    padding: 30px 20px;
+  }
+  
+  h2 {
+    font-size: 24px;
+  }
+  
+  select#produitSelect,
+  input[type="number"]#quantite {
+    padding: 12px;
+  }
+
+  table#produitTable th,
+  table#produitTable td {
+    padding: 12px;
+  }
+}
+.logo {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 30px;
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.5);
+  transition: transform 0.5s ease;
+  cursor: pointer;
+}
+
+.logo:hover {
+  animation: rotation 2s linear infinite;
+}
+/* Bouton "Voir la liste" */
+.btn-descendre {
+  background-color: #ff9800;   /* Couleur orange vive */
+  color: white;                /* Texte blanc */
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 10px 0;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-descendre:hover {
+  background-color: #e68900;  /* Orange plus foncé au survol */
+  transform: translateY(-2px); /* Petit effet de levée */
+}
+
+.btn-descendre:active {
+  transform: translateY(1px);  /* Effet appui */
+}

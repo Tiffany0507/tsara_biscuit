@@ -1,0 +1,261 @@
+/* ajouter.css */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  background: linear-gradient(135deg, #566aeb, #8934dd);
+  padding: 20px;
+  color: #333;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 30px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.logo-container {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.logo {
+  width: 110px;
+  height: 110px;
+}
+
+.btn-retour {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 14px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  align-self: flex-start;
+}
+
+.btn-retour:hover {
+  background-color: #2980b9;
+}
+
+h2 {
+  color: #2c3e50;
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 28px;
+  position: relative;
+}
+
+h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: #3498db;
+  margin: 10px auto;
+  border-radius: 2px;
+}
+
+form#addForm {
+  display: grid;
+  gap: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  font-size: 16px;
+  transition: border-color 0.3s;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus {
+  border-color: #3498db;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+button[type="submit"] {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 14px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  width: 100%;
+  margin-top: 10px;
+}
+
+button[type="submit"]:hover {
+  background-color: #2980b9;
+}
+
+#message {
+  margin: 20px 0;
+  padding: 15px;
+  border-radius: 6px;
+}
+
+.success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+table#produitTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background-color: white;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+table#produitTable th,
+table#produitTable td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+table#produitTable th {
+  background-color: #8e44ad; /* Purple background for ID, Nom, Prix, Catégorie, Stock headers */
+  font-weight: 600;
+  color: #ffffff; /* White text for better contrast */
+  text-transform: uppercase;
+  font-size: 14px;
+}
+
+table#produitTable td {
+  color: #2c3e50;
+}
+
+table#produitTable tbody tr:hover {
+  background-color: #f5f7fa;
+  transition: background-color 0.2s;
+}
+
+table#produitTable tbody tr:last-child td {
+  border-bottom: none;
+}
+
+button.delete-btn {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+button.delete-btn:hover {
+  background-color: #c0392b;
+}
+
+option {
+  padding: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  body {
+    padding: 20px;
+  }
+
+  .container {
+    padding: 20px;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  select {
+    padding: 10px 12px;
+  }
+
+  table#produitTable th,
+  table#produitTable td {
+    padding: 12px;
+  }
+
+  button.delete-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}
+.logo {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 30px;
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.5);
+  transition: transform 0.5s ease;
+  cursor: pointer;
+}
+
+.logo:hover {
+  animation: rotation 2s linear infinite;
+}
+/* Bouton "Voir la liste" */
+.btn-descendre {
+  background-color: #ff9800;   /* Couleur orange vive */
+  color: white;                /* Texte blanc */
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 10px 0;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-descendre:hover {
+  background-color: #e68900;  /* Orange plus foncé au survol */
+  transform: translateY(-2px); /* Petit effet de levée */
+}
+
+.btn-descendre:active {
+  transform: translateY(1px);  /* Effet appui */
+}
