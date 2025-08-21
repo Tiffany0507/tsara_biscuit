@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Stock Disponible - Tsara Biscuit 501</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #566aeb, #8934dd);
+      min-height: 100vh;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    .logo-container {
+      margin: 30px 0;
+      text-align: center;
+    }
+
+    .logo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.5);
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1000px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 30px;
+      border-radius: 20px;
+      margin-bottom: 40px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 30px;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(5px);
+    }
+
+    th, td {
+      padding: 15px;
+      text-align: left;
+      border-bottom: 1px solid rgba(7, 11, 12, 0.507);
+    }
+
+    th {
+      background: rgba(212, 87, 196, 0.2);
+      font-weight: 600;
+    }
+
+    tr:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .stock-low {
+      color: #ff6f91;
+      font-weight: bold;
+    }
+
+    .stock-ok {
+      color: #000000;
+    }
+
+    .btn-retour {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      padding: 10px 20px;
+      background: linear-gradient(135deg, #ff6f91, #845ec2);
+      color: white;
+      border: none;
+      border-radius: 60px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 6px 15px rgba(255, 111, 145, 0.5);
+      transition: transform 0.3s ease;
+    }
+
+    .btn-retour:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(132, 94, 194, 0.8);
+    }
+
+    @media screen and (max-width: 768px) {
+      .container {
+        width: 95%;
+        padding: 15px;
+      }
+      
+      h1 {
+        font-size: 1.8rem;
+      }
+      
+      th, td {
+        padding: 10px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Bouton retour -->
+  <button type="button" onclick="window.location.href='/'" class="btn-retour">Retour</button>
+
+  <!-- Logo -->
+  <div class="logo-container">
+    <img src="/assets/logo.jpg" alt="Logo Tsara Biscuit" class="logo">
+  </div>
+
+  <div class="container">
+    <h1>Stock Disponible</h1>
+    
+    <table>
+      <thead>
+        <tr>
+          <th>Produit</th>
+          <th>Catégorie</th>
+          <th>Stock (kg)</th>
+        </tr>
+      </thead>
+      <tbody id="stockTable">
+        <tr><td colspan="3">Chargement en cours...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    // Charger les stocks et mettre à jour le tableau
+    async function loadStock() {
+      try {
+        const response = await fetch('/produits');
+        if (!response.ok) throw new Error('Erreur réseau');
+        const products = await response.json();
+
+        const tbody = document.querySelector('#stockTable');
+        tbody.innerHTML = products.length
+          ? products.map(p => {
+              const stockClass = p.stock <= 10 ? 'stock-low' : 'stock-ok';
+              return `<tr>
+                        <td>${p.nom}</td>
+                        <td>${p.categorie}</td>
+                        <td class="${stockClass}">${p.stock}</td>
+                      </tr>`;
+            }).join('')
+          : `<tr><td colspan="3">Aucun produit en stock</td></tr>`;
+      } catch (err) {
+        console.error('Erreur:', err);
+        document.querySelector('#stockTable').innerHTML = 
+          `<tr><td colspan="3">Erreur de chargement des données</td></tr>`;
+      }
+    }
+
+    // Initial load
+    document.addEventListener('DOMContentLoaded', loadStock);
+  </script>
+</body>
+</html>

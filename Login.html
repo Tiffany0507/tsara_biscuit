@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Connexion Administrateur</title>
+  <style>
+    body { font-family: sans-serif; display:flex; align-items:center; justify-content:center; min-height:100vh; background:#faf6ef; }
+    .card { background:white; padding:24px; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,.08); width:360px; }
+    h2 { margin-top:0; }
+    label { display:block; margin:12px 0 6px; }
+    input { width:100%; padding:10px; border:1px solid #ddd; border-radius:8px; }
+    button { margin-top:14px; width:100%; padding:12px; border:0; border-radius:8px; background:#e6a15a; color:white; font-weight:600; cursor:pointer; }
+    .msg { margin-top:12px; color:#b00020; min-height:20px; }
+    .back { display:inline-block; margin-top:10px; color:#555; text-decoration:none; font-size:.9rem; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>🔐 Espace administrateur</h2>
+    <form id="loginForm">
+      <label>Nom d'utilisateur</label>
+      <input type="text" name="username" required />
+
+      <label>Mot de passe</label>
+      <input type="password" name="password" required />
+
+      <button type="submit">Se connecter</button>
+      <div class="msg" id="msg"></div>
+    </form>
+    <a class="back" href="/">← Retour à l’accueil</a>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target).entries());
+
+      const res = await fetch('/login', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify(data)
+      });
+
+      const out = await res.json();
+      if (res.ok && out.success) {
+        window.location.href = out.redirect || '/admin';
+      } else {
+        document.getElementById('msg').textContent = out.message || 'Erreur de connexion';
+      }
+    });
+  </script>
+</body>
+</html>

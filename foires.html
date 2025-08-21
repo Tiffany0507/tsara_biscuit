@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestion des Foires - Tsara Biscuit 501</title>
+  <link rel="stylesheet" href="/assets/App.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fff8f0;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 50px auto;
+      padding: 20px;
+      background-color: #ffffffdd;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #ff8c42;
+      margin-bottom: 30px;
+    }
+
+    /* Formulaire */
+    #formFoire {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 30px;
+      justify-content: space-between;
+    }
+
+    #formFoire select,
+    #formFoire input {
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      flex: 1 1 200px;
+      transition: all 0.3s ease;
+    }
+
+    #formFoire select:focus,
+    #formFoire input:focus {
+      border-color: #ff8c42;
+      box-shadow: 0 0 5px #ff8c42;
+      outline: none;
+    }
+
+    #formFoire button {
+      padding: 12px 25px;
+      font-size: 16px;
+      background-color: #ff8c42;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      flex: 1 1 100%;
+    }
+
+    #formFoire button:hover {
+      background-color: #ff6f00;
+    }
+
+    /* Tableau */
+    #tableFoires {
+      width: 100%;
+      border-collapse: collapse;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    #tableFoires th,
+    #tableFoires td {
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    #tableFoires th {
+      background-color: #ff8c42;
+      color: white;
+      text-transform: uppercase;
+    }
+
+    #tableFoires tr:nth-child(even) {
+      background-color: #fff2e6;
+    }
+
+    #tableFoires tr:hover {
+      background-color: #ffe0c6;
+    }
+
+    img {
+      width: 80px;
+      border-radius: 6px;
+    }
+
+    /* Boutons modifier / supprimer */
+    .action-btn {
+      padding: 6px 12px;
+      margin: 2px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      color: white;
+    }
+
+    .edit-btn {
+      background-color: #4CAF50;
+    }
+
+    .edit-btn:hover {
+      background-color: #45a049;
+    }
+
+    .delete-btn {
+      background-color: #f44336;
+    }
+
+    .delete-btn:hover {
+      background-color: #d32f2f;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Gestion des Foires - Tsara Biscuit 501 🍪</h1>
+
+    <!-- Formulaire d'ajout / modification de foire -->
+    <form id="formFoire">
+      <select name="ville" required>
+        <option value="">-- Sélectionner la ville --</option>
+        <option value="Antananarivo">Antananarivo</option>
+        <option value="Toamasina">Toamasina</option>
+        <option value="Antsirabe">Antsirabe</option>
+        <option value="Fianarantsoa">Fianarantsoa</option>
+        <option value="Mahajanga">Mahajanga</option>
+        <option value="Toliara">Toliara</option>
+        <option value="Antsiranana">Antsiranana</option>
+        <option value="Nosy Be">Nosy Be</option>
+        <option value="Morondava">Morondava</option>
+        <option value="Sambava">Sambava</option>
+        <option value="Ambalavao">Ambalavao</option>
+      </select>
+
+      <input type="text" name="emplacement" placeholder="Emplacement du stand" required />
+      <input type="text" name="numero_stand" placeholder="Numéro du stand" required />
+      <input type="date" name="date_debut" required />
+      <input type="date" name="date_fin" required />
+
+      <button type="submit">Ajouter / Modifier la foire</button>
+    </form>
+
+    <!-- Tableau des foires existantes -->
+    <table id="tableFoires">
+      <thead>
+        <tr>
+          <th>Ville</th>
+          <th>Photo</th>
+          <th>Emplacement</th>
+          <th>Numéro du stand</th>
+          <th>Date début</th>
+          <th>Date fin</th>
+          <th>Jours restants</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="foiresBody"></tbody>
+    </table>
+  </div>
+
+ 
+
+
+      <script>
+const villeImages = {
+  "Antananarivo": "/assets/foires/Antananarivo.jpg",
+  "Toamasina": "/assets/foires/Toamasina.jpg",
+  "Antsirabe": "/assets/foires/Antsirabe.jpg",
+  "Fianarantsoa": "/assets/foires/Fianarantsoa.jpg",
+  "Mahajanga": "/assets/foires/Mahajanga.jpg",
+  "Toliara": "/assets/foires/Toliara.jpg",
+  "Antsiranana": "/assets/foires/Antsiranana.jpg",
+  "Nosy Be": "/assets/foires/NosyBe.jpg",
+  "Morondava": "/assets/foires/Morondava.jpg",
+  "Sambava": "/assets/foires/Sambava.jpg",
+  "Ambalavao": "/assets/foires/Ambalavao.jpg"
+};
+
+
+const form = document.getElementById('formFoire');
+const tbody = document.getElementById('foiresBody');
+let editingId = null;
+
+// Calcul des jours restants
+function calculJoursRestants(dateFin){
+  const today = new Date();
+  const fin = new Date(dateFin);
+  const diffTime = fin - today;
+  return diffTime >= 0 ? Math.ceil(diffTime / (1000 * 60 * 60 * 24)) : 0;
+}
+
+// Reset du formulaire
+function resetForm(){
+  form.reset();
+  editingId = null;
+}
+
+// Ajouter une ligne dans le tableau
+function addRow(foire){
+  const tr = document.createElement('tr');
+  const joursRestants = calculJoursRestants(foire.date_fin);
+  
+  tr.innerHTML = `
+    <td>${foire.nom_foire}</td>
+    <td><img src="${villeImages[foire.nom_foire] || ''}" alt="${foire.nom_foire}" onerror="this.style.display='none'"></td>
+    <td>${foire.emplacement}</td>
+    <td>${foire.numero_stand}</td>
+    <td>${new Date(foire.date_debut).toLocaleDateString()}</td>
+    <td>${new Date(foire.date_fin).toLocaleDateString()}</td>
+    <td>${joursRestants}</td>
+    <td>
+      <button class="action-btn edit-btn">Modifier</button>
+      <button class="action-btn delete-btn">Supprimer</button>
+    </td>
+  `;
+  
+  tbody.appendChild(tr);
+
+  // Bouton Modifier
+  tr.querySelector('.edit-btn').addEventListener('click', () => {
+    form.ville.value = foire.nom_foire;
+    form.emplacement.value = foire.emplacement;
+    form.numero_stand.value = foire.numero_stand;
+    form.date_debut.value = foire.date_debut;
+    form.date_fin.value = foire.date_fin;
+    editingId = foire.id;
+  });
+
+  // Bouton Supprimer
+  tr.querySelector('.delete-btn').addEventListener('click', async () => {
+    if(confirm("Voulez-vous vraiment supprimer cette foire ?")){
+      try {
+        const res = await fetch(`/api/foires/${foire.id}`, { method: 'DELETE' });
+        const data = await res.json();
+        if(data.success){
+          tr.remove();
+          if(editingId === foire.id) resetForm();
+        } else {
+          alert("Erreur lors de la suppression");
+        }
+      } catch (error) {
+        console.error("Erreur:", error);
+        alert("Erreur de connexion");
+      }
+    }
+  });
+}
+
+// Charger toutes les foires depuis le serveur
+async function loadFoires(){
+  try {
+    const res = await fetch('/api/foires');
+    if (!res.ok) throw new Error('Erreur serveur');
+    const foireList = await res.json();
+    tbody.innerHTML = '';
+    foireList.forEach(f => addRow(f));
+  } catch (error) {
+    console.error("Erreur chargement:", error);
+    alert("Erreur lors du chargement des foires");
+  }
+}
+
+// Gestion du formulaire
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const nom_foire = form.ville.value;
+  const emplacement = form.emplacement.value;
+  const numero_stand = form.numero_stand.value;
+  const date_debut = form.date_debut.value;
+  const date_fin = form.date_fin.value;
+
+  if(!nom_foire || !emplacement || !numero_stand || !date_debut || !date_fin){
+    alert("Veuillez remplir tous les champs !");
+    return;
+  }
+
+  const payload = { nom_foire, emplacement, numero_stand, date_debut, date_fin };
+
+  try {
+    if(editingId){
+      // Modification
+      const res = await fetch(`/api/foires/${editingId}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if(data.success){
+        await loadFoires();
+        resetForm();
+      } else {
+        alert("Erreur lors de la modification");
+      }
+    } else {
+      // Ajout
+      const res = await fetch('/api/foires', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if(data.success){
+        await loadFoires(); // Recharger pour avoir l'ID
+        resetForm();
+      } else {
+        alert("Erreur lors de l'ajout");
+      }
+    }
+  } catch (error) {
+    console.error("Erreur:", error);
+    alert("Erreur de connexion");
+  }
+});
+
+// Au chargement de la page
+window.addEventListener('DOMContentLoaded', loadFoires);
+  </script>
+</body>
+</html>

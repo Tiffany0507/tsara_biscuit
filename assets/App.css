@@ -134,3 +134,23 @@ h1 {
     height: 110px;
   }
 }
+
+    /* Bouton login fixe en haut à droite */
+    .login-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      padding: 10px 18px;
+      background: #e6a15a;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+      transition: background 0.3s;
+    }
+    .login-btn:hover {
+      background: #c97e35;
+    }
+  

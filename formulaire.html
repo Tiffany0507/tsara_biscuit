@@ -4,8 +4,13 @@
   <meta charset="UTF-8">
   <title>Tsara Biscuit 501</title>
   <link rel="stylesheet" href="/assets/App.css">
+  
 </head>
 <body>  
+
+  <!-- 🔐 Bouton Se connecter (admin) -->
+  <button class="login-btn" onclick="window.location.href='/login'">Se connecter</button>
+
   <div class="accueil-container"> 
     <div class="overlay">
       <img src="/assets/logo.jpg" alt="Logo Tsara Biscuit" class="logo" />
@@ -14,20 +19,22 @@
 
       <div class="button-group">
         <button class="btn-action" onclick="window.location.href='/Apropos'">
-  <span> A propos </span>
-</button>
-        <!-- 🔗 Lien vers gestion_stock.html -->
-      <button class="btn-action" onclick="window.location.href='/stock'">
-  <span>📦 Gérer le stock</span>
-</button>
-        <!-- 🔗 Lien vers ajouter.html -->
-        <button class="btn-action" onclick="window.location.href='/ajouter'">
-          <span>➕ Ajouter un produit</span>
+          <span>ℹ️ A propos</span>
         </button>
-<button class="btn-action" onclick="window.location.href='/personnel'">
-  <span>👥 Gérer le personnel</span>
-</button>
-         </div>
+
+        <!-- 👤 Liens vers les interfaces UTILISATEURS -->
+        <button class="btn-action" onclick="window.location.href='/stockusers'">
+          <span>📦 Voir le stock</span>
+        </button>
+
+        <button class="btn-action" onclick="window.location.href='/ajouterusers'">
+          <span>📋 Produits disponibles</span>
+        </button>
+
+        <button class="btn-action" onclick="window.location.href='/personnelusers'">
+          <span>👥 Voir le personnel</span>
+        </button>
+      </div>
     </div>
   </div>
 </body>
